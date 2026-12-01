@@ -32,6 +32,22 @@
             Console.WriteLine(customer2.Name);
             #endregion  
 
+            //Part02 Q1:
+
+            DeliveryAddress_2 address1 = new DeliveryAddress_2("Tanta", "El Bahr", 10);
+
+            DeliveryAddress_2 address2 = address1;
+
+            address2.City = "Cairo";
+            address2.Street = "Nasr City";
+            address2.BuildingNumber = 20;
+
+            Console.WriteLine("Original Address:");
+            Console.WriteLine(address1.GetFullAddress());
+
+            Console.WriteLine("Copied Address:");
+            Console.WriteLine(address2.GetFullAddress());
+
 
         }
     }
