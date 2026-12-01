@@ -67,6 +67,97 @@
             shipment2.PrintShipment();
 
 
+
+
+
+            #region Part02 Q6
+
+            DeliveryCenter center = new DeliveryCenter();
+
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine($"Enter Shipment {i + 1} Data");
+
+                Console.Write("Tracking Code: ");
+                string trackingCode = Console.ReadLine();
+
+                Console.Write("Description: ");
+                string description = Console.ReadLine();
+
+                Console.Write("Weight: ");
+                decimal weight = Convert.ToDecimal(Console.ReadLine());
+
+                Console.Write("Delivery Fee: ");
+                decimal deliveryFee = Convert.ToDecimal(Console.ReadLine());
+
+                Console.Write("City: ");
+                string city = Console.ReadLine();
+
+                Console.Write("Street: ");
+                string street = Console.ReadLine();
+
+                Console.Write("Building Number: ");
+                int buildingNumber = Convert.ToInt32(Console.ReadLine());
+
+                DeliveryAddress_2 shipmentAddress =
+                    new DeliveryAddress_2(city, street, buildingNumber);
+
+                Shipment_2 shipmentItem = new Shipment_2(
+                    trackingCode,
+                    description,
+                    weight,
+                    deliveryFee,
+                    shipmentAddress
+                );
+
+                if (center.AddShipment(shipmentItem))
+                    Console.WriteLine("Shipment added successfully.");
+                else
+                    Console.WriteLine("Delivery Center is full.");
+            }
+
+            Console.WriteLine("\n--- All Shipments ---");
+
+            for (int i = 0; i < 3; i++)
+            {
+                center[i].PrintShipment();
+                Console.WriteLine();
+            }
+
+            Console.Write("Enter a tracking code to search: ");
+            string searchCode = Console.ReadLine();
+
+            Shipment_2 searchedShipment = center[searchCode];
+
+            if (!string.IsNullOrWhiteSpace(searchedShipment.TrackingCode))
+            {
+                Console.WriteLine("Shipment found:");
+                searchedShipment.PrintShipment();
+            }
+            else
+            {
+                Console.WriteLine("Shipment not found.");
+            }
+
+            Console.WriteLine("\n--- Struct Copy Test ---");
+
+            DeliveryAddress_2 originalAddress =
+                new DeliveryAddress_2("Cairo", "Tahrir Street", 15);
+
+            DeliveryAddress_2 copiedAddress = originalAddress;
+
+            copiedAddress.City = "Cairo";
+            copiedAddress.Street = "Makram Ebeid Street";
+            copiedAddress.BuildingNumber = 20;
+
+            Console.WriteLine("Original Address: " + originalAddress.GetFullAddress());
+            Console.WriteLine("Copied Address: " + copiedAddress.GetFullAddress());
+
+            #endregion
+
+
+
+
         }
     }
 }

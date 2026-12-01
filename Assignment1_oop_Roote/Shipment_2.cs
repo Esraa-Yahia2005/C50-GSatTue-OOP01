@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace Assignment1_oop_Roote
 {
     #region Part02 Q2
-    internal class Shipment_2
+     public struct Shipment_2
     {
         private string trackingCode;
         private string description;
