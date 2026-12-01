@@ -48,6 +48,24 @@
             Console.WriteLine("Copied Address:");
             Console.WriteLine(address2.GetFullAddress());
 
+            //Part02 Q2:
+            DeliveryAddress_2 address = new DeliveryAddress_2("Tanta", "El Bahr", 10);
+
+            Shipment_2 shipment1 = new Shipment_2("SH1001");
+
+            Shipment_2   shipment2 = new Shipment_2(
+                "SH1002",
+                "Laptop",
+                3,
+                100,
+                address
+            );
+
+            shipment1.PrintShipment();
+            shipment2.PrintShipment();
+            shipment2.UpdateDeliveryFee(150);
+            shipment2.PrintShipment();
+
 
         }
     }
