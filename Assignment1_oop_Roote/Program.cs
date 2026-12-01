@@ -17,6 +17,20 @@
             Console.WriteLine(deliveryAddress1.City);
             Console.WriteLine(deliveryAddress2.City);
             #endregion
+
+
+            #region Part01 Q1.b
+            //b)  What happens when a Customer variable is copied into another variable and one variable modifies the object
+            customer customer1 = new customer();
+            customer1.Name = "Ahmed";
+            customer customer2 = customer1;
+            Console.WriteLine(customer1.Name);
+            Console.WriteLine(customer2.Name);
+
+            customer2.Name = "Mohamed";
+            Console.WriteLine(customer1.Name);
+            Console.WriteLine(customer2.Name);
+            #endregion  
         }
     }
 }
